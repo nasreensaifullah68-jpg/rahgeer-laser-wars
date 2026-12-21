@@ -1,19 +1,14 @@
-using UnityEngine;
-
-namespace Rahgeer.LaserWars
-{
-    public sealed class LaserWeapon : MonoBehaviour
-    {
-        [SerializeField] private Transform muzzle;
-        [SerializeField] private LaserProjectile projectilePrefab;
-        [SerializeField] private float shotsPerSecond = 4f;
-        private float nextShotTime;
-
-        public void Fire()
-        {
-            if (Time.time < nextShotTime || muzzle == null || projectilePrefab == null) return;
-            nextShotTime = Time.time + 1f / Mathf.Max(0.2f, shotsPerSecond);
-            Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
-        }
-    }
+using UnityEngine; using UnityEngine.Events;
+namespace Rahgeer.LaserWars {
+ public sealed class LaserWeapon:MonoBehaviour {
+  [SerializeField] Camera aimCamera; [SerializeField] float range=60f,fireInterval=.22f; [SerializeField] int damage=20; [SerializeField] LayerMask hitMask=~0;
+  public UnityEvent OnFired,OnHit; float nextFireTime;
+  public void Fire(){
+   if(Time.time<nextFireTime)return;nextFireTime=Time.time+fireInterval;
+   if(aimCamera==null)aimCamera=Camera.main;if(aimCamera==null)return;OnFired?.Invoke();
+   if(Physics.Raycast(aimCamera.transform.position,aimCamera.transform.forward,out RaycastHit hit,range,hitMask)){
+    var health=hit.collider.GetComponentInParent<PlayerHealth>();if(health!=null){health.TakeDamage(damage);OnHit?.Invoke();}
+   }
+  }
+ }
 }
