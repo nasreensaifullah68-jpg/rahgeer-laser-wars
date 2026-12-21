@@ -1,35 +1,25 @@
 # RAHGEER LASER WARS
 
-An original Android-first laser-tag game prototype inspired by the broad AR laser-tag genre. This project does **not** copy Light Wars' proprietary code, assets, branding, or exact UI.
+An original Android-first laser-tag game prototype. It does not copy another game's proprietary code, assets, branding or exact UI.
 
 ## Current status
-This repository is the foundation and implementation starter, not a finished APK. Unity Editor and Android build tooling are required to compile and test an installable build.
+This repository contains starter Unity C# scripts and implementation specifications. It is **not yet a complete Unity project or installable APK**. No successful Android build is claimed.
 
-## Planned modes
-- **3D Battle:** playable first-person prototype, AI targets, laser weapon, health and difficulty settings.
-- **AR Battle:** live phone-camera background with virtual targets/effects using AR Foundation + ARCore on supported devices.
-- **Online Friend Battle:** separate Android clients connect through a room/matchmaking service; authoritative hit and score events are synchronized. Online mode requires internet.
-- **Local Wi-Fi:** optional later feature; not assumed until a reliable local networking implementation is added.
+## Modes
+- 3D arena with touch movement, laser firing, health and difficulty.
+- AR camera mode concept with virtual hands/weapon and virtual targets.
+- Optional consent-based camera preview between friends on the same local Wi-Fi/hotspot.
+- Optional AR person-silhouette overlay concept; it is not guaranteed full 3D body tracking and requires compatible on-device segmentation/pose tracking.
+- Local Wi-Fi host/join multiplayer only. No public internet matchmaking.
 
-## Device target
-Initial performance target: TECNO Spark 20C-class Android phones. Start with URP, modest effects, adjustable quality and a non-AR 3D fallback. AR support must be verified on the actual handset using Google's ARCore supported-device list.
+## Economy
+- **Rahgeer Credits (RC)** are the game's own premium-style currency.
+- Starter RC and match rewards are free in this prototype.
+- Crates use RC and award materials/cosmetic tokens. Exact drop odds must be displayed.
+- Real-money purchases are disabled and not implemented. Future paid top-ups need Google Play Billing and server-side verification. Paid randomized crates are not planned.
 
-## Unity setup
-1. Install a current Unity LTS release with Android Build Support, Android SDK/NDK and OpenJDK modules.
-2. Create a **3D (URP)** Unity project.
-3. Copy the contents of `UnityProject/Assets` into the new project's `Assets` folder.
-4. Open `Scenes/Bootstrap.unity` (create a scene and add the listed components if no scene asset is present yet) or follow `Docs/UNITY_SETUP.md`.
-5. Add AR Foundation and ARCore XR Plugin from Package Manager before enabling AR mode.
-6. Build an Android development APK and test on the real phone.
+## Setup
+See Docs/UNITY_SETUP.md, Docs/ROADMAP.md and Docs/ECONOMY_AND_AR_BODY.md. A Unity LTS installation with Android Build Support is required to create an APK.
 
-## Controls (prototype)
-- WASD / left virtual joystick: move
-- Mouse / right touch area: look
-- Fire button / left mouse: fire laser
-- Difficulty: Easy / Normal / Hard
-
-## Roadmap
-See [Docs/ROADMAP.md](Docs/ROADMAP.md) and [Docs/UNITY_SETUP.md](Docs/UNITY_SETUP.md).
-
-## Important
-The repository currently contains starter source and setup documentation only. It does not yet contain a complete Unity project, scenes, prefabs, integrated AR camera streaming, LAN transport implementation or built APK. No APK, successful Unity build, AR compatibility, or multiplayer service is claimed until built and tested.
+## Device
+Initial target: TECNO Spark 20C-class Android. ARCore support and performance must be verified on the actual phone. The 3D mode must remain available as fallback.
