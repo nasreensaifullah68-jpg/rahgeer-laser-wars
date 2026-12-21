@@ -29,3 +29,12 @@ AR Foundation, ARCore XR Plugin, XR Plug-in Management, camera permission flow, 
 
 ## Android build
 Use File → Build Settings → Android, select ARM64, and build after all compile errors are resolved. A successful repository commit is not an APK build. The repository does not yet contain a configured licensed Unity CI runner or Android build workflow.
+
+
+## GitHub Actions APK automation
+The repository now has `.github/workflows/android-apk.yml`. It runs on pushes to `main` and can also be started manually from the Actions tab. Before it can build, add these repository Actions secrets under **Settings → Secrets and variables → Actions → New repository secret**:
+- `UNITY_LICENSE`: the complete Unity license file contents.
+- `UNITY_EMAIL`: Unity account email.
+- `UNITY_PASSWORD`: Unity account password (only if required by the chosen GameCI licensing flow).
+
+Do not paste license contents or account passwords into chat or commit them into the repository. If the Unity license secret is absent, the workflow intentionally stops before building. When successful, the APK is uploaded as the artifact named `Rahgeer-Laser-Wars-Android-APK`.
