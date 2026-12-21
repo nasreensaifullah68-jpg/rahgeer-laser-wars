@@ -6,7 +6,7 @@ namespace Rahgeer.LaserWars {
   [SerializeField] float moveSpeed=2.6f,fireRange=18f,fireCooldown=1.1f,turnSpeed=160f;
   [SerializeField] int virtualDamage=5;[SerializeField] LayerMask obstacleMask=~0;
   float nextFire;Vector3 wanderTarget;float nextWander;
-  void Awake(){if(controller==null)controller=GetComponent<CharacterController>();}
+  void Awake(){if(controller==null)controller=GetComponent<CharacterController>();}\n  public void Initialize(Transform target, CharacterController cc, MatchDifficulty level){player=target;controller=cc;moveSpeed=level==MatchDifficulty.Easy?1.7f:level==MatchDifficulty.Hard?3.6f:2.6f;fireCooldown=level==MatchDifficulty.Easy?1.8f:level==MatchDifficulty.Hard?.75f:1.1f;virtualDamage=level==MatchDifficulty.Easy?3:level==MatchDifficulty.Hard?8:5;}
   void Update(){
    if(player==null)return;
    Vector3 flat=player.position-transform.position;flat.y=0;
