@@ -4,7 +4,7 @@ namespace Rahgeer.LaserWars {
   [SerializeField] CharacterController controller; [SerializeField] Transform cameraPivot;
   [SerializeField] float moveSpeed=4.5f, lookSensitivity=.12f, gravity=-18f;
   Vector2 moveInput, lookInput; float verticalVelocity;
-  void Awake(){if(controller==null) controller=GetComponent<CharacterController>();}
+  void Awake(){if(controller==null) controller=GetComponent<CharacterController>();}\n  public void Initialize(CharacterController c, Transform pivot){controller=c;cameraPivot=pivot;}
   public void SetMoveInput(Vector2 v)=>moveInput=Vector2.ClampMagnitude(v,1f);
   public void SetLookInput(Vector2 v)=>lookInput=v;
   void Update(){
