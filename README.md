@@ -32,4 +32,4 @@ Initial performance target: TECNO Spark 20C-class Android phones. Start with URP
 See [Docs/ROADMAP.md](Docs/ROADMAP.md) and [Docs/UNITY_SETUP.md](Docs/UNITY_SETUP.md).
 
 ## Important
-The repository currently contains source and setup documentation only. No APK, successful Unity build, AR compatibility, or multiplayer service is claimed until built and tested.
+The repository currently contains starter source and setup documentation only. It does not yet contain a complete Unity project, scenes, prefabs, integrated AR camera streaming, LAN transport implementation or built APK. No APK, successful Unity build, AR compatibility, or multiplayer service is claimed until built and tested.
