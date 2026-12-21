@@ -10,6 +10,7 @@ The requested multiplayer is **local network only**:
 - One phone creates a room and acts as host/server.
 - Other phones join the host phone's Wi-Fi hotspot or the same Wi-Fi router.
 - No public internet matchmaking and no cloud game server.
+- Optional real-camera peer view: each player must deliberately enable camera sharing and approve the preview. Stream only over the local Wi-Fi network; show a clear camera-on indicator and one-tap stop control. No recording or saving by default. Camera video is separate from game hit detection.
 - Both phones must be on the same local network. Hotspot client isolation can prevent discovery; if so, use the router or manually enter the host's local IP/port.
 - A local-only match cannot connect friends in different countries or different networks. That would require internet or a VPN; do not silently enable internet matchmaking.
 
@@ -40,7 +41,8 @@ Initial small optimized maps: village courtyard, farm/field, indoor room and tra
 - Ask camera permission only when AR mode starts.
 - Require ARCore-compatible device for world tracking; fallback to 3D mode otherwise.
 - AR mode displays virtual targets only; do not instruct players to point lasers or weapons at real people.
-- Do not represent real people as enemies or score hits on their bodies. Keep hit registration on virtual game targets.
+- A friend's actual camera image may appear as a live visual preview only when both players consent. Never apply hit detection, damage, blood, wounds or physical-injury effects to the real camera image. All damage and hit reactions apply to fictional game avatars/targets only.
+- A live video feed does not provide a 3D body model or reliable body tracking. A full-body game avatar must remain a separate fictional representation.
 
 ## Delivery truth
 The repository is source and setup material. A finished APK requires Unity Editor, Android Build Support, package installation, scene/prefab wiring and physical-device testing. Do not claim completion before that happens.
