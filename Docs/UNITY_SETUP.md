@@ -1,25 +1,31 @@
-# Unity / Android Setup
+# Unity / Android Project Setup
 
-## Create project
-- Unity LTS, template: 3D (URP).
-- Add Android Build Support, SDK/NDK and OpenJDK via Unity Hub.
-- Set package identifier to `com.rahgeer.laserwars`.
-- Set minimum Android API according to the chosen Unity and AR Foundation versions; verify on target device.
+## Project baseline
+- Unity Editor: **2022.3.62f1 LTS** (pinned in ProjectSettings/ProjectVersion.txt).
+- Project folder: `UnityProject`.
+- Render pipeline: built-in 3D for the initial prototype.
+- Android package ID: `com.rahgeer.laserwars`.
+- Orientation: landscape; minimum Android API currently set to 23.
+- Install Android Build Support, Android SDK/NDK Tools and OpenJDK through Unity Hub.
 
-## Add source
-Copy `UnityProject/Assets/Scripts` into the Unity project's `Assets/Scripts` directory.
+## Open the project
+1. In Unity Hub choose **Add** and select the repository's `UnityProject` folder.
+2. Open with Unity 2022.3.62f1.
+3. Let Unity resolve packages and import assets.
+4. Open `Assets/Scenes/Bootstrap.unity`; it is the first scene in Build Settings.
 
-## Scene wiring
-Create a scene named `Bootstrap`:
-1. Add a Capsule or character controller and attach `PlayerMotor`.
-2. Add a child Camera and assign it to `PlayerMotor`.
-3. Add a Canvas with a Fire button; wire Pointer Down to `LaserWeapon.Fire` or call it from the input system.
-4. Add a target object with a Collider and `TargetHealth`.
-5. Add an empty GameObject with `GameSession`.
-6. Add a projectile prefab with a trigger collider and `LaserProjectile`.
+## Current scene status
+The Bootstrap scene contains a Main Camera, Audio Listener, Directional Light and GameSession object. It is a starting scene, not a finished playable level. Gameplay prefabs, UI wiring, arena geometry and input setup remain to be added.
 
-## AR setup
-Install AR Foundation and ARCore XR Plugin through Package Manager. Configure XR Plug-in Management for Android and enable ARCore. Create a separate AR scene with AR Session, XR Origin / AR camera and AR plane manager. Add camera permission handling and test on a certified ARCore device. The sample scripts here do not yet implement full AR placement.
+## Gameplay wiring still required
+- Create a player prefab with CharacterController, PlayerMotor, PlayerHealth, Camera child and LaserWeapon.
+- Create target and projectile prefabs with the appropriate colliders and TargetHealth / LaserProjectile scripts.
+- Add a Canvas and mobile joystick/look/fire controls; connect them to TouchInputBridge.
+- Place bot prefabs with UnrankedBot and assign the player Transform.
+- Bot-only practice must never award rank, XP, leaderboard points, RC, materials, crates or achievement progress.
+
+## AR and networking
+AR Foundation, ARCore XR Plugin, XR Plug-in Management, camera permission flow, LAN transport and live camera sharing are not installed or implemented yet. Add and test these as separate milestones; do not claim ARCore support on a phone until checked against Google's supported-device list and tested on the actual device. Camera sharing must be opt-in on both devices, show a clear active indicator, and stop immediately when either player exits.
 
 ## Android build
-Switch Build Settings to Android, choose ARM64, set orientation to landscape, enable IL2CPP if required by selected packages, then Build. Install and test on-device. A successful repository commit is not the same as a successful APK build.
+Use File → Build Settings → Android, select ARM64, and build after all compile errors are resolved. A successful repository commit is not an APK build. The repository does not yet contain a configured licensed Unity CI runner or Android build workflow.
