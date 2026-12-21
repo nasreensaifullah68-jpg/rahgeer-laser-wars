@@ -1,42 +1,21 @@
-# Development Roadmap
+# Roadmap
 
-## Milestone 1 — 3D core prototype
-- First-person movement and camera look
-- Laser weapon projectile and hit detection
-- Target dummy health and score
-- Easy / Normal / Hard difficulty
-- Mobile touch controls and pause menu
-- Low/Medium/High quality presets
+## Practice mode
+- [x] Define unranked bot-only mode rules
+- [x] Add starter bot AI script
+- [ ] Integrate bot prefab, spawn points, nav/cover movement and animation in Unity scene
+- [ ] Verify no rewards or stats leak from practice mode
 
-## Milestone 2 — Android readiness
-- URP mobile renderer and baked lighting
-- Safe area UI, orientation and permission handling
-- Device profiling on TECNO Spark 20C
-- APK build, install and smoke test
+## Playable build
+- [ ] Create complete Unity LTS project, scenes and prefabs
+- [ ] Integrate movement, weapon, health, HUD, lobby and difficulty controls
+- [ ] Integrate AR Foundation / ARCore only after device compatibility check
+- [ ] Implement local Wi-Fi networking and optional consent-based peer camera preview
+- [ ] Configure Android package, icon, permissions, IL2CPP and ARM64
+- [ ] Run Unity Android build and install/test on physical TECNO Spark 20C
+- [ ] Upload verified APK as GitHub Actions artifact
 
-## Milestone 3 — AR mode
-- AR Foundation + ARCore
-- Camera permission and AR session lifecycle
-- Plane detection / raycast placement
-- Virtual targets anchored in the detected environment
-- Non-AR fallback for unsupported devices
-
-## Milestone 4 — online friend matches
-- Room code and invite flow
-- Matchmaking and reconnect handling
-- Server-authoritative score, health and hit validation
-- Networked avatars and synchronized match state
-- Requires internet and a configured networking backend
-
-## Milestone 5 — content and polish
-- More arenas, weapons, skins, missions and progression
-- Accessibility, audio, tutorials and analytics opt-in
-- Security, privacy and performance testing
-
-## Difficulty design
-- Easy: slower target movement, generous health and aim assistance
-- Normal: balanced target movement and damage
-- Hard: faster targets, higher damage and reduced assistance
-
-## Release gate
-Do not call a milestone complete until it is built and tested on a physical Android device.
+## Economy
+- [x] Define Rahgeer Credits (RC) and free prototype crate economy
+- [ ] Integrate inventory UI, save data and reward presentation
+- [ ] Keep real-money billing disabled until compliant billing and verification exist
