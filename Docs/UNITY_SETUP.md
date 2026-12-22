@@ -1,40 +1,51 @@
 # Unity / Android Project Setup
 
 ## Project baseline
-- Unity Editor: **2022.3.62f1 LTS** (pinned in ProjectSettings/ProjectVersion.txt).
-- Project folder: `UnityProject`.
-- Render pipeline: built-in 3D for the initial prototype.
+- Unity Editor: **2022.3.62f1 LTS**.
+- Unity project folder: `UnityProject`.
 - Android package ID: `com.rahgeer.laserwars`.
-- Orientation: landscape; minimum Android API currently set to 23.
+- Orientation: landscape.
 - Install Android Build Support, Android SDK/NDK Tools and OpenJDK through Unity Hub.
 
-## Open the project
+## Open and validate
 1. In Unity Hub choose **Add** and select the repository's `UnityProject` folder.
-2. Open with Unity 2022.3.62f1.
-3. Let Unity resolve packages and import assets.
-4. Open `Assets/Scenes/Bootstrap.unity`; it is the first scene in Build Settings.
+2. Open with Unity **2022.3.62f1**.
+3. Allow Unity to resolve packages and import assets.
+4. Open `Assets/Scenes/Bootstrap.unity` (the first enabled build scene).
+5. Check the Console and resolve all compile errors before release.
 
-## Current scene status
-The Bootstrap scene contains a Main Camera, Audio Listener, Directional Light and GameSession object. It is a starting scene, not a finished playable level. Gameplay prefabs, UI wiring, arena geometry and input setup remain to be added.
+## Current prototype scope
+The Bootstrap scene starts the runtime practice prototype. It creates a basic arena, player controls, four roaming practice bots, difficulty selection (Easy / Normal / Hard), health and local score UI. This is an early prototype and has not yet been validated in the Unity Editor or on a physical Android device. Visual assets, audio, polished menus, and full gameplay balancing remain unfinished.
 
-## Gameplay wiring still required
-- Create a player prefab with CharacterController, PlayerMotor, PlayerHealth, Camera child and LaserWeapon.
-- Create target and projectile prefabs with the appropriate colliders and TargetHealth / LaserProjectile scripts.
-- Add a Canvas and mobile joystick/look/fire controls; connect them to TouchInputBridge.
-- Place bot prefabs with UnrankedBot and assign the player Transform.
-- Bot-only practice must never award rank, XP, leaderboard points, RC, materials, crates or achievement progress.
+The offline practice mode is unranked. It must not award rank, XP, leaderboard points, RC, materials, crates or achievement progress.
 
-## AR and networking
-AR Foundation, ARCore XR Plugin, XR Plug-in Management, camera permission flow, LAN transport and live camera sharing are not installed or implemented yet. Add and test these as separate milestones; do not claim ARCore support on a phone until checked against Google's supported-device list and tested on the actual device. Camera sharing must be opt-in on both devices, show a clear active indicator, and stop immediately when either player exits.
+## Not implemented yet
+- AR Foundation / ARCore integration and device compatibility validation.
+- Online or local-network multiplayer.
+- Opt-in live camera sharing between two devices.
+- Production-grade matchmaking, account system, anti-cheat, final art/audio and store release setup.
 
-## Android build
-Use File → Build Settings → Android, select ARM64, and build after all compile errors are resolved. A successful repository commit is not an APK build. The repository does not yet contain a configured licensed Unity CI runner or Android build workflow.
+Do not describe these features as completed until they are implemented and tested on real devices.
 
+## Android build in Unity
+1. Open **File → Build Settings** and select **Android**.
+2. Ensure the Android Build Support module, SDK, NDK and OpenJDK are installed.
+3. Select ARM64 architecture in Player Settings.
+4. Ensure `Bootstrap.unity` is enabled in the Scenes In Build list.
+5. Build to `Builds/Android/RAHGEER-LASER-WARS.apk`.
+
+A Git commit is not an APK build. The APK must be produced by Unity and verified by a successful build result.
 
 ## GitHub Actions APK automation
-The repository now has `.github/workflows/android-apk.yml`. It runs on pushes to `main` and can also be started manually from the Actions tab. Before it can build, add these repository Actions secrets under **Settings → Secrets and variables → Actions → New repository secret**:
-- `UNITY_LICENSE`: the complete Unity license file contents.
-- `UNITY_EMAIL`: Unity account email.
-- `UNITY_PASSWORD`: Unity account password (only if required by the chosen GameCI licensing flow).
+Workflow: `.github/workflows/android-apk.yml`.
+It runs on pushes to `main` and supports manual runs from **Actions → Android APK → Run workflow**.
 
-Do not paste license contents or account passwords into chat or commit them into the repository. If the Unity license secret is absent, the workflow intentionally stops before building. When successful, the APK is uploaded as the artifact named `Rahgeer-Laser-Wars-Android-APK`.
+### Required repository secrets
+In GitHub open **Settings → Secrets and variables → Actions → New repository secret** and add:
+- `UNITY_LICENSE`: the complete contents of a valid Unity license file.
+- `UNITY_EMAIL`: the Unity account email, if required by the selected GameCI licensing flow.
+- `UNITY_PASSWORD`: only if required by that licensing flow.
+
+The workflow cannot legally or technically create a Unity license on the user's behalf. If `UNITY_LICENSE` is missing or invalid, the build will stop before producing an APK. Never commit license contents or passwords to the repository or share them in chat.
+
+When a run succeeds, download the artifact named **Rahgeer-Laser-Wars-Android-APK** from that run's page in GitHub Actions. The artifact is temporary (14-day retention), so download it promptly.
